@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, pkgs, lanzaboote, programsdb, lib, ... }:
 
 {
   imports = [
@@ -36,7 +36,12 @@
 
   # Bootloader.
   boot = {
-    loader.systemd-boot.enable = true;
+    lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+    };
+    # loader.systemd-boot.enable = true;
+    loader.systemd-boot.enable = lib.mkForce false;
     loader.efi.canTouchEfiVariables = true;
     initrd.luks.devices."luks-f0573a71-ddd8-4dec-ba92-7b845cb3ba9f".device =
       "/dev/disk/by-uuid/f0573a71-ddd8-4dec-ba92-7b845cb3ba9f";
@@ -111,6 +116,10 @@
     LC_TELEPHONE = "en_US.UTF-8";
     LC_TIME = "en_US.UTF-8";
   };
+
+  # fix command-not-found dbpath for flakes
+  environment.etc."programs.sqlite".source = programsdb.packages.${pkgs.system}.programs-sqlite;
+  programs.command-not-found.dbPath = "/etc/programs.sqlite";
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
