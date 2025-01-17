@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, lanzaboote, programsdb, lib, ... }:
+{ config, pkgs, lanzaboote, programsdb, catppuccin, lib, ... }:
 
 {
   imports = [
@@ -34,6 +34,10 @@
   security.tpm2.pkcs11.enable = true;
   security.tpm2.tctiEnvironment.enable = true;
 
+  # vanity
+  catppuccin.enable = true;
+  catppuccin.accent = "teal";
+
   # Bootloader.
   boot = {
     lanzaboote = {
@@ -50,16 +54,9 @@
     initrd.systemd.enable = true;
     initrd.systemd.tpm2.enable = true;
 
-    plymouth = {
-      enable = true;
-      theme = "deus_ex";
-      themePackages = with pkgs; [
-        # By default we would install all themes
-        (adi1090x-plymouth-themes.override {
-          selected_themes = [ "deus_ex" ];
-        })
-      ];
-    };
+
+    plymouth.enable = true;
+
     # Enable "Silent Boot"
     consoleLogLevel = 0;
     initrd.verbose = false;
@@ -95,6 +92,16 @@
     enable = true;
     fallbackDns = [ "1.1.1.1#one.one.one.one" "1.0.0.1#one.one.one.one" ];
   };
+
+  # TIME SYNC
+  networking.timeServers = [
+    "time1.facebook.com"
+    "time2.facebook.com"
+    "time3.facebook.com"
+    "time4.facebook.com"
+    "time5.facebook.com"
+  ];
+  # default is timesyncd which is probably fine
 
   # tailscale
   services.tailscale.enable = true;

@@ -13,6 +13,7 @@
       url = "github:wamserma/flake-programs-sqlite";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    catppuccin.url = "github:catppuccin/nix";
   };
 
   outputs =
@@ -22,6 +23,7 @@
       nixos-hardware,
       lanzaboote,
       programsdb,
+      catppuccin,
       ...
     }:
     {
@@ -34,6 +36,7 @@
           modules = [
             nixos-hardware.nixosModules.framework-13-7040-amd
             lanzaboote.nixosModules.lanzaboote
+            catppuccin.nixosModules.catppuccin
             ./configuration.nix
           ];
         };
