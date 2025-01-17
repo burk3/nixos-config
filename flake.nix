@@ -37,6 +37,7 @@
             nixos-hardware.nixosModules.framework-13-7040-amd
             lanzaboote.nixosModules.lanzaboote
             catppuccin.nixosModules.catppuccin
+            ./modules/ensure-pcr.nix
             ./configuration.nix
           ];
         };

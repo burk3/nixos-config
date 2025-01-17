@@ -47,8 +47,6 @@
     # loader.systemd-boot.enable = true;
     loader.systemd-boot.enable = lib.mkForce false;
     loader.efi.canTouchEfiVariables = true;
-    initrd.luks.devices."luks-f0573a71-ddd8-4dec-ba92-7b845cb3ba9f".device =
-      "/dev/disk/by-uuid/f0573a71-ddd8-4dec-ba92-7b845cb3ba9f";
     resumeDevice = "/dev/disk/by-label/swap";
 
     initrd.systemd.enable = true;
