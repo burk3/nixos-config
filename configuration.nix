@@ -251,6 +251,12 @@
   programs.git.enable = true;
   programs.steam.enable = true;
 
+  # mullvad vpn?
+  services.mullvad-vpn = {
+    enable = true;
+    package = pkgs.mullvad-vpn;
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
