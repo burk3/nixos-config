@@ -40,6 +40,7 @@
 
   # Bootloader.
   boot = {
+    binfmt.emulatedSystems = [ "aarch64-linux" ];
     lanzaboote = {
       enable = true;
       pkiBundle = "/var/lib/sbctl";
@@ -100,6 +101,8 @@
     "time5.facebook.com"
   ];
   # default is timesyncd which is probably fine
+
+  virtualisation.docker.enable = true;
 
   # tailscale
   services.tailscale.enable = true;
@@ -178,6 +181,9 @@
 
   hardware.bluetooth.enable = true; # enables support for Bluetooth
   hardware.bluetooth.powerOnBoot = true; # powers up the default Bluetooth controller on boot
+  hardware.bluetooth.settings = {
+    General.Enable = "Source,Sink,Media,Socket";
+  };
   services.blueman.enable = true;
 
   # Enable sound with pipewire.
@@ -194,6 +200,17 @@
     # use the example session manager (no others are packaged yet so this is enabled by default,
     # no need to redefine it in your config for now)
     #media-session.enable = true;
+    wireplumber.extraConfig.bluetoothEnhancements = {
+      "monitor.bluez.properties" = {
+        "bluez5.enable-sbc-xq" = true;
+        "bluez5.enable-msbc" = true;
+        "bluez5.enable-hw-volume" = true;
+        "bluez5.roles" = [
+          "hsp_hs" "hsp_ag" "hfp_hf" "hfp_ag" 
+          "a2dp_sink" "a2dp_source" "bap_sink" "bap_source"
+        ];
+      };
+    };
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -216,6 +233,7 @@
     description = "Burke Cates";
     shell = pkgs.zsh;
     extraGroups = [
+      "docker"
       "networkmanager"
       "wheel"
       "tss"
@@ -277,6 +295,9 @@
 
   # hint Electron apps to use Wayland:
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # for some node stuff I guess
+  programs.nix-ld.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
