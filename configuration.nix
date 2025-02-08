@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, lanzaboote, programsdb, catppuccin, lib, ... }:
+{ pkgs, lanzaboote, programsdb, lib, ... }:
 
 {
   imports = [
@@ -101,6 +101,11 @@
     "time5.facebook.com"
   ];
   # default is timesyncd which is probably fine
+
+  # for hyprlock
+  # pam shouldn't use fprint since hyprlock will do fprint in parallel on its own
+  security.pam.services.hyprlock.fprintAuth = false;
+  services.fprintd.enable = true;
 
   virtualisation.docker.enable = true;
 
@@ -289,6 +294,7 @@
     nixfmt-rfc-style
     mission-center
     google-chrome
+    nvtopPackages.amd
   ];
 
   fonts.enableDefaultPackages = true;
