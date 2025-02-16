@@ -73,6 +73,8 @@
 
   };
 
+  services.hardware.bolt.enable = true;
+
   networking.hostName = "freddie-kane"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
