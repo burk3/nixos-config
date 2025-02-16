@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   environment.systemPackages = with pkgs; [
     powertop
@@ -25,4 +25,15 @@
       CPU_BOOST_ON_BAT = 0;
     };
   };
+
+  # I _think_ i want wakeup on the north east and north west usb ports
+  # so I stand a chance of plugging in closed to a tb dock w/ external
+  # monitors, pressing an external keyboard key, and having the thing wake
+  # up.
+  boot.initrd.services.udev.rules = let
+    mkRule = (bus: ''
+      ACTION=="add", SUBSYSTEM=="usb", KERNEL==${bus}, ATTR{power/wakeup}="enabled"'');
+    busses = [ "usb6" "usb8" ];
+  in
+  lib.strings.concatMapStrings (bus: (mkRule bus) + "\n") busses;
 }
