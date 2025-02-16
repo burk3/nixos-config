@@ -107,7 +107,10 @@
   security.pam.services.hyprlock.fprintAuth = false;
   services.fprintd.enable = true;
 
-  virtualisation.docker.enable = true;
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+  };
 
   # tailscale
   services.tailscale.enable = true;
@@ -220,6 +223,7 @@
     shell = pkgs.zsh;
     extraGroups = [
       "docker"
+      "podman"
       "networkmanager"
       "wheel"
       "tss"
@@ -275,6 +279,7 @@
     mission-center
     google-chrome
     nvtopPackages.amd
+    podman-compose
   ];
 
   fonts.enableDefaultPackages = true;
@@ -303,6 +308,14 @@
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
+
+  networking.nftables.enable = true;
+  networking.firewall = {
+    enable = true;
+
+    allowPing = true;
+    allowedTCPPorts = [ 8000 ];
+  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
