@@ -111,6 +111,12 @@
     enable = true;
     dockerCompat = true;
   };
+  virtualisation.containers = {
+    enable = true;
+    containersConf.settings = {
+      engine.compose_warning_logs = false;
+    };
+  };
 
   # tailscale
   services.tailscale.enable = true;
