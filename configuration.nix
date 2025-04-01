@@ -296,6 +296,8 @@
   # for some node stuff I guess
   programs.nix-ld.enable = true;
 
+  programs.wireshark.enable = true;
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
