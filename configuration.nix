@@ -8,6 +8,7 @@
   imports = [
     ./hardware-configuration.nix
     ./power.nix
+    ./virt.nix
   ];
 
   nix = {
@@ -107,6 +108,7 @@
   security.pam.services.hyprlock.fprintAuth = false;
   services.fprintd.enable = true;
 
+  # virty bois
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;
@@ -230,6 +232,7 @@
     extraGroups = [
       "docker"
       "podman"
+      "libvirtd"
       "networkmanager"
       "wheel"
       "tss"
