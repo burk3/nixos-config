@@ -2,7 +2,9 @@
   description = "flake for ";
 
   inputs = {
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+    # nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0"; # switch to flakehub stable nixpkgs
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v0.4.2";
       # Optional but recommended to limit the size of your system closure.
@@ -19,6 +21,7 @@
   outputs =
     {
       self,
+      determinate,
       nixpkgs,
       nixos-hardware,
       lanzaboote,
@@ -34,6 +37,7 @@
             programsdb = programsdb;
           };
           modules = [
+            determinate.nixosModules.default
             nixos-hardware.nixosModules.framework-13-7040-amd
             lanzaboote.nixosModules.lanzaboote
             catppuccin.nixosModules.catppuccin
