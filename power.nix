@@ -30,10 +30,10 @@
   # so I stand a chance of plugging in closed to a tb dock w/ external
   # monitors, pressing an external keyboard key, and having the thing wake
   # up.
-  boot.initrd.services.udev.rules = let
-    mkRule = (bus: ''
-      ACTION=="add", SUBSYSTEM=="usb", KERNEL==${bus}, ATTR{power/wakeup}="enabled"'');
-    busses = [ "usb6" "usb8" ];
-  in
-  lib.strings.concatMapStrings (bus: (mkRule bus) + "\n") busses;
+  #boot.initrd.services.udev.rules = let
+  #  mkRule = (bus: ''
+  #    ACTION=="add", SUBSYSTEM=="usb", KERNEL==${bus}, ATTR{power/wakeup}="enabled"'');
+  #  busses = [ "usb6" "usb8" ];
+  #in
+  #lib.strings.concatMapStrings (bus: (mkRule bus) + "\n") busses;
 }
