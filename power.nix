@@ -4,6 +4,9 @@
     powertop
   ];
 
+  # all encompasing?
+  powerManagement.enable = true;
+
   # should hybrid-sleep this puppy when battery goes below 5%, even while it's asleep?
   services.upower.enable = true;
 
