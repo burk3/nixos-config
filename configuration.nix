@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ pkgs, lanzaboote, programsdb, lib, ... }:
+{ pkgs, programsdb, lib, ... }:
 
 {
   imports = [
@@ -126,6 +126,7 @@
 
   # Set your time zone.
   time.timeZone = "America/New_York";
+  #time.timeZone = "America/Los_Angeles";
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
@@ -139,7 +140,7 @@
     LC_NUMERIC = "en_US.UTF-8";
     LC_PAPER = "en_US.UTF-8";
     LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
+    LC_TIME = "en_GB.UTF-8";
   };
 
   # fix command-not-found dbpath for flakes
@@ -160,6 +161,9 @@
   };
   programs.uwsm.enable = true;
   programs.iio-hyprland.enable = true;
+
+  # niri compositor
+  programs.niri.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {

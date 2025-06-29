@@ -16,6 +16,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     catppuccin.url = "github:catppuccin/nix";
+    niri.url = "github:sodiboo/niri-flake";
   };
 
   outputs =
@@ -27,6 +28,7 @@
       lanzaboote,
       programsdb,
       catppuccin,
+      niri,
       ...
     }:
     {
@@ -41,6 +43,7 @@
             nixos-hardware.nixosModules.framework-13-7040-amd
             lanzaboote.nixosModules.lanzaboote
             catppuccin.nixosModules.catppuccin
+            niri.nixosModules.niri
             ./modules/ensure-pcr.nix
             ./configuration.nix
           ];
