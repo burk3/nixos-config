@@ -17,16 +17,16 @@
       builders-use-substitutes = true
       lazy-trees = true
     '';
-    buildMachines = [ {
-      hostName = "lil-debbie.lan";
-      maxJobs = 48;
-      sshUser = "nixbuilder";
-      sshKey = "/root/.ssh/id_ed25519";
-      system = "x86_64-linux";
-      protocol = "ssh-ng";
-      supportedFeatures = [ "nixos-test" "big-parallel" "kvm" ];
-    } ];
-    distributedBuilds = true;
+#    buildMachines = [ {
+#      hostName = "lil-debbie.lan";
+#      maxJobs = 48;
+#      sshUser = "nixbuilder";
+#      sshKey = "/root/.ssh/id_ed25519";
+#      system = "x86_64-linux";
+#      protocol = "ssh-ng";
+#      supportedFeatures = [ "nixos-test" "big-parallel" "kvm" ];
+#    } ];
+#    distributedBuilds = true;
   };
 
   # enable tpm2 and some features
