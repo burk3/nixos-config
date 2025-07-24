@@ -17,7 +17,20 @@
       builders-use-substitutes = true
       lazy-trees = true
     '';
-#    buildMachines = [ {
+#    settings = {
+#      substituters = [ "ssh://eu.nixbuild.net" ];
+#      trusted-public-keys = [ "nixbuild.net/GLER5I-1:2UGRxSmQWU22LD27+UepgZlASKaFyk4YOwXoH/Wln9U=" ];
+#    };
+    distributedBuilds = true;
+#    buildMachines = [
+#      {
+#        hostName = "eu.nixbuild.net";
+#        system = "x86_64-linux";
+#        maxJobs = 100;
+#        supportedFeatures = [ "benchmark" "big-parallel" ];
+#        sshKey = "/root/.ssh/nixbuild-dot-net";
+#      }
+#    }
 #      hostName = "lil-debbie.lan";
 #      maxJobs = 48;
 #      sshUser = "nixbuilder";
@@ -25,8 +38,23 @@
 #      system = "x86_64-linux";
 #      protocol = "ssh-ng";
 #      supportedFeatures = [ "nixos-test" "big-parallel" "kvm" ];
-#    } ];
-#    distributedBuilds = true;
+#    }
+#    ];
+  };
+
+  # for nixbuild.net
+  programs.ssh.extraConfig = ''
+    Host eu.nixbuild.net
+      PubkeyAcceptedKeyTypes ssh-ed25519
+      ServerAliveInterval 60
+      IPQoS throughput
+      IdentityFile /root/.ssh/nixbuild-dot-net
+  '';
+  programs.ssh.knownHosts = {
+    nixbuild = {
+      hostNames = [ "eu.nixbuild.net" ];
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIQCZc54poJ8vqawd8TraNryQeJnvH1eLpIDgbiqymM";
+    };
   };
 
   # enable tpm2 and some features
@@ -125,8 +153,8 @@
   services.tailscale.enable = true;
 
   # Set your time zone.
-  time.timeZone = "America/New_York";
-  #time.timeZone = "America/Los_Angeles";
+  #time.timeZone = "America/New_York";
+  time.timeZone = "America/Los_Angeles";
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
