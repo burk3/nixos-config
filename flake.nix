@@ -35,17 +35,33 @@
       nixosConfigurations = {
         freddie-kane = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs = {
-            programsdb = programsdb;
-          };
+          #specialArgs = {
+          #  programsdb = programsdb;
+          #};
           modules = [
             determinate.nixosModules.default
             nixos-hardware.nixosModules.framework-13-7040-amd
             lanzaboote.nixosModules.lanzaboote
             catppuccin.nixosModules.catppuccin
             niri.nixosModules.niri
+            programsdb.nixosModules.programs-sqlite
             ./modules/ensure-pcr.nix
             ./configuration.nix
+            ./hosts/freddie-kane/configuration.nix
+          ];
+        };
+        juicy-j = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            determinate.nixosModules.default
+            nixos-hardware.nixosModules.framework-desktop-amd-ai-max-300-series
+            lanzaboote.nixosModules.lanzaboote
+            catppuccin.nixosModules.catppuccin
+            niri.nixosModules.niri
+            programsdb.nixosModules.programs-sqlite
+            #./modules/ensure-pcr.nix
+            ./configuration.nix
+            ./hosts/juicy-j/configuration.nix
           ];
         };
       };

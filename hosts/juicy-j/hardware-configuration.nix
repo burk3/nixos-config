@@ -16,7 +16,7 @@
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/42e606d1-e835-46a5-9530-0f5771d0a08a";
       fsType = "btrfs";
-      options = [ "subvol=root" ];
+      options = [ "subvol=root" "compress=zstd" ];
     };
 
   fileSystems."/boot" =
@@ -28,16 +28,21 @@
   fileSystems."/home" =
     { device = "/dev/disk/by-uuid/42e606d1-e835-46a5-9530-0f5771d0a08a";
       fsType = "btrfs";
-      options = [ "subvol=home" ];
+      options = [ "subvol=home" "compress=zstd" ];
     };
 
   fileSystems."/nix" =
     { device = "/dev/disk/by-uuid/42e606d1-e835-46a5-9530-0f5771d0a08a";
       fsType = "btrfs";
-      options = [ "subvol=nix" ];
+      options = [ "subvol=nix" "compress=zstd" "noatime" ];
+    };
+  fileSystems."/swap" =
+    { device = "/dev/disk/by-uuid/42e606d1-e835-46a5-9530-0f5771d0a08a";
+      fsType = "btrfs";
+      options = [ "subvol=swap" "noatime" ];
     };
 
-  swapDevices = [ ];
+  swapDevices = [ { device = "/swap/swapfile"; } ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

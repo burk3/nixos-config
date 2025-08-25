@@ -2,44 +2,19 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ pkgs, programsdb, lib, ... }:
-
 {
-  imports = [
-    ./hardware-configuration.nix
-    ./power.nix
-    ./virt.nix
-  ];
-
+  pkgs,
+#  programsdb,
+  lib,
+  ...
+}:
+{
   nix = {
     extraOptions = ''
       experimental-features = nix-command flakes
       builders-use-substitutes = true
       lazy-trees = true
     '';
-#    settings = {
-#      substituters = [ "ssh://eu.nixbuild.net" ];
-#      trusted-public-keys = [ "nixbuild.net/GLER5I-1:2UGRxSmQWU22LD27+UepgZlASKaFyk4YOwXoH/Wln9U=" ];
-#    };
-    distributedBuilds = true;
-#    buildMachines = [
-#      {
-#        hostName = "eu.nixbuild.net";
-#        system = "x86_64-linux";
-#        maxJobs = 100;
-#        supportedFeatures = [ "benchmark" "big-parallel" ];
-#        sshKey = "/root/.ssh/nixbuild-dot-net";
-#      }
-#    }
-#      hostName = "lil-debbie.lan";
-#      maxJobs = 48;
-#      sshUser = "nixbuilder";
-#      sshKey = "/root/.ssh/id_ed25519";
-#      system = "x86_64-linux";
-#      protocol = "ssh-ng";
-#      supportedFeatures = [ "nixos-test" "big-parallel" "kvm" ];
-#    }
-#    ];
   };
 
   # for nixbuild.net
@@ -68,53 +43,15 @@
 
   # Bootloader.
   boot = {
-    binfmt.emulatedSystems = [ "aarch64-linux" ];
-    lanzaboote = {
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-    };
-    # loader.systemd-boot.enable = true;
-    loader.systemd-boot.enable = lib.mkForce false;
-    loader.efi.canTouchEfiVariables = true;
-    resumeDevice = "/dev/disk/by-label/swap";
-
-    initrd.systemd.enable = true;
-    initrd.systemd.tpm2.enable = true;
-
-
-    plymouth.enable = true;
-
     # Enable "Silent Boot"
     consoleLogLevel = 0;
-    initrd.verbose = false;
-    kernelParams = [
-      "quiet"
-      "splash"
-      "shell_on_fail"
-      "loglevel=3"
-      "rd.systemd.show_status=false"
-      "rd.udev.log_level=3"
-      "udev.log_priority=3"
-    ];
+    initrd.verbose = true;
     # Hide the OS choice for bootloaders.
     # It's still possible to open the bootloader list by pressing any key
     # It will just not appear on screen unless a key is pressed
-    loader.timeout = 0;
+    loader.timeout = 2;
 
   };
-
-  services.hardware.bolt.enable = true;
-
-  networking.hostName = "freddie-kane"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Enable networking
-  networking.networkmanager.enable = true;
-  networking.networkmanager.wifi.powersave = true;
 
   # lets try resolved for dns stuff?
   services.resolved = {
@@ -152,10 +89,6 @@
   # tailscale
   services.tailscale.enable = true;
 
-  # Set your time zone.
-  #time.timeZone = "America/New_York";
-  time.timeZone = "America/Los_Angeles";
-
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
@@ -172,15 +105,14 @@
   };
 
   # fix command-not-found dbpath for flakes
-  environment.etc."programs.sqlite".source = programsdb.packages.${pkgs.system}.programs-sqlite;
-  programs.command-not-found.dbPath = "/etc/programs.sqlite";
+  #environment.etc."programs.sqlite".source = programsdb.packages.${pkgs.system}.programs-sqlite;
+  #programs.command-not-found.dbPath = "/etc/programs.sqlite";
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
   # Enable the GNOME Desktop Environment.
   services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
 
   # lets add hyprland in there as well, why the fuck not
   programs.hyprland = {
@@ -192,6 +124,11 @@
 
   # niri compositor
   programs.niri.enable = true;
+  programs.uwsm.waylandCompositors.niri = {
+    prettyName = "niri";
+    comment = "Niri compositor";
+    binPath = "/run/current-system/sw/bin/niri";
+  };
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -322,6 +259,8 @@
     google-chrome
     nvtopPackages.amd
     podman-compose
+    wooting-udev-rules
+    wootility
   ];
 
   fonts.enableDefaultPackages = true;
@@ -347,19 +286,6 @@
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  networking.nftables.enable = true;
-  networking.firewall = {
-    enable = true;
-
-    allowPing = true;
-    allowedTCPPorts = [ 8000 ];
-  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
